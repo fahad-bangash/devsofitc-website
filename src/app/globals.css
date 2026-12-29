@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/*
+ * Devsoftic design tokens.
+ * Brand cyan comes from the logo (#00BDFF). Deeper blues carry text and
+ * buttons so white-on-brand stays readable (WCAG AA).
+ */
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f5f9fe;
+  --color-surface: #ffffff;
+  --color-surface-2: #edf4fc;
+
+  --color-ink: #0a1a3a;
+  --color-ink-2: #2f3e5e;
+  --color-muted: #56637f;
+  --color-dim: #64718f;
+  --color-line: rgb(16 38 84 / 0.09);
+  --color-line-2: rgb(16 38 84 / 0.16);
+
+  --color-brand-50: #ecfaff;
+  --color-brand-100: #d3f3ff;
+  --color-brand-200: #a6e7ff;
+  --color-brand-300: #69d7ff;
+  --color-brand-400: #24c6ff;
+  --color-brand-500: #00bdff;
+  --color-brand-600: #0096d6;
+  --color-brand-700: #0074ab;
+  --color-brand-800: #065e8b;
+  --color-brand-900: #0b4d72;
+
+  --color-navy-600: #1b3a86;
+  --color-navy-700: #14296a;
+  --color-navy-800: #0c1c4a;
+  --color-navy-900: #081335;
+  --color-navy-950: #050c24;
+
+  --radius-card: 1.25rem;
+
+  --shadow-soft: 0 1px 2px rgb(14 32 74 / 0.04), 0 12px 32px -14px rgb(14 32 74 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(14 32 74 / 0.04), 0 28px 60px -28px rgb(14 32 74 / 0.32);
+  --shadow-brand: 0 14px 32px -14px rgb(0 116 171 / 0.7);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-word: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Transform-only entrance for LCP text, so it is visible from first paint. */
+  @keyframes rise {
+    from { transform: translateY(14px); }
+    to { transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.55; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes word-rise {
+    from { transform: translateY(108%); }
+    to { transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-navy-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(110deg, #14296a 0%, #0074ab 58%, #0096d6 100%);
+}
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, #14296a 0%, #0074ab 50%, #00a8ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* A lucide icon that draws itself, stroke by stroke. */
+@utility draw-icon {
+  & > * {
+    stroke-dasharray: 80;
+    animation: draw-stroke 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+@keyframes draw-stroke {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 38 84 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 38 84 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Long-form text (blog articles, legal pages). */
+@layer components {
+  .prose-content {
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  .prose-content > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-content h2 {
+    margin-top: 2.2em;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .prose-content h3 {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .prose-content ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-content ul li {
+    position: relative;
+    padding-left: 1.6em;
+    margin-top: 0.5em;
+  }
+  .prose-content ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.2em;
+    top: 0.72em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 2px;
+    background: var(--color-brand-500);
+    transform: rotate(45deg);
+  }
+  .prose-content ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+  }
+  .prose-content ol li {
+    margin-top: 0.5em;
+    padding-left: 0.3em;
+  }
+  .prose-content ol li::marker {
+    color: var(--color-brand-700);
+    font-weight: 700;
+  }
+  .prose-content .table-wrap {
+    overflow-x: auto;
+    border-radius: 1rem;
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-line-2);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .prose-content table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .prose-content :is(th, td) {
+    padding: 0.8rem 1.1rem;
+    vertical-align: top;
+  }
+  .prose-content th {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+  .prose-content thead {
+    background: var(--color-surface-2);
+  }
+  .prose-content tbody tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .prose-content a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-content strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility bg-grid-glow {
+  background-image:
+    linear-gradient(to right, rgb(36 198 255 / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 198 255 / 0.55) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth open/close for native <details> where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.35s allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Technology pills take their accent from the brand colour in --tech. */
+.tech-pill {
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.tech-mark {
+  color: var(--tech);
+}
+@media (hover: hover) {
+  .tech-pill:hover {
+    background-color: color-mix(in srgb, var(--tech) 9%, white);
+    box-shadow: 0 0 0 1.5px var(--tech);
+  }
+}

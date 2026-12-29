@@ -1,0 +1,62 @@
+/**
+ * Search phrases each page is written for. Used for the keywords tag, article tags
+ * and structured data. Google ranks the visible text, so keep these in line with it.
+ */
+export const siteKeywords = [
+  "AI development company",
+  "custom software development company",
+  "software development services",
+  "web application development",
+  "mobile app development",
+  "SaaS development",
+  "AI automation",
+  "Devsoftic Technology",
+];
+
+export const pageKeywords: Record<string, string[]> = {
+  "/about": ["Devsoftic Technology", "software company", "AI development company", "Fahad Bangash", "Solution Architect"],
+  "/services": ["software development services", "AI development services", "web development services", "app development services", "SaaS development"],
+  "/contact": ["contact software company", "free software consultation", "software project estimate"],
+  "/industries": ["healthcare software development", "real estate software", "e-commerce solutions", "education software", "fintech software development", "logistics software"],
+  "/portfolio": ["mobile app projects", "AI projects"],
+  "/blog": ["software development blog", "app development guides", "AI for business", "SEO guides", "cloud guides"],
+
+  "/services/custom-software-development": ["custom software development company", "custom software development services", "bespoke software development", "business software development", "legacy software modernization", "custom software cost"],
+  "/services/web-application-development": ["web application development services", "web app development company", "React development", "Next.js development", "customer portal development", "dashboard development"],
+  "/services/mobile-app-development": ["mobile app development company", "iOS app development", "Android app development", "cross-platform app development", "Flutter app development", "React Native development"],
+  "/services/ai-machine-learning": ["AI development services", "machine learning development", "LLM integration", "generative AI development", "RAG development", "predictive analytics"],
+  "/services/ai-chatbots-automation": ["AI chatbot development", "WhatsApp chatbot", "business process automation", "AI automation services", "customer support chatbot", "workflow automation"],
+  "/services/saas-development": ["SaaS development company", "SaaS product development", "SaaS MVP development", "multi-tenant SaaS", "subscription platform development"],
+  "/services/ecommerce-development": ["e-commerce development services", "online store development", "Shopify development", "WooCommerce development", "marketplace development", "headless commerce"],
+  "/services/ui-ux-design": ["UI/UX design services", "app design", "web design", "user experience design", "prototyping", "design systems"],
+  "/services/api-development-integrations": ["API development services", "API integration services", "system integration", "CRM integration", "payment gateway integration", "REST API development", "GraphQL API"],
+  "/services/cloud-solutions": ["cloud solutions", "DevOps services", "cloud migration services", "AWS cloud architecture", "CI/CD", "cloud cost optimization"],
+  "/services/website-development": ["website development company", "business website development", "responsive web design", "WordPress development", "SEO-friendly website", "corporate website"],
+  "/services/seo-digital-marketing": ["SEO services", "digital marketing services", "technical SEO", "local SEO", "content marketing", "search engine optimization"],
+
+  "/blog/custom-software-development-cost": ["custom software development cost", "software development pricing", "software project estimate", "software budget"],
+  "/blog/custom-software-vs-off-the-shelf": ["custom software vs off-the-shelf", "build vs buy software", "off-the-shelf software", "bespoke software"],
+  "/blog/how-to-write-software-requirements": ["software requirements document", "requirements template", "user stories", "software project brief"],
+  "/blog/fixed-price-vs-time-and-materials": ["fixed price vs time and materials", "software development contract", "pricing models"],
+  "/blog/how-long-does-it-take-to-build-an-app": ["how long does it take to build an app", "app development timeline", "app development stages"],
+  "/blog/outsourcing-software-development-guide": ["software development outsourcing", "offshore development", "hire remote developers"],
+  "/blog/software-maintenance-after-launch": ["software maintenance", "software support agreement", "software maintenance cost"],
+  "/blog/native-vs-cross-platform-apps": ["native vs cross-platform", "native app development", "cross-platform app development"],
+  "/blog/flutter-vs-react-native": ["Flutter vs React Native", "Flutter", "React Native", "cross-platform framework"],
+  "/blog/website-vs-web-application": ["website vs web application", "what is a web application", "web app examples"],
+  "/blog/wordpress-vs-custom-website": ["WordPress vs custom website", "custom website", "WordPress for business"],
+  "/blog/ui-ux-design-process": ["UI/UX design process", "wireframes", "prototyping", "user research"],
+  "/blog/shopify-vs-woocommerce": ["Shopify vs WooCommerce", "e-commerce platform comparison", "online store platform"],
+  "/blog/reduce-cart-abandonment": ["reduce cart abandonment", "checkout optimization", "e-commerce conversion"],
+  "/blog/what-is-rag": ["what is RAG", "retrieval-augmented generation", "RAG for business", "AI knowledge base"],
+  "/blog/business-tasks-to-automate-with-ai": ["business tasks to automate with AI", "AI automation examples", "AI for small business"],
+  "/blog/what-is-api-integration": ["what is API integration", "API integration examples", "connect business systems"],
+  "/blog/cloud-migration-checklist": ["cloud migration checklist", "cloud migration steps", "move to the cloud"],
+  "/blog/reduce-cloud-costs": ["reduce cloud costs", "cloud cost optimization", "AWS cost savings"],
+  "/blog/improve-core-web-vitals": ["improve Core Web Vitals", "LCP", "INP", "CLS", "website speed"],
+  "/blog/website-security-checklist": ["website security checklist", "secure website", "website backup"],
+  "/blog/how-to-choose-a-software-development-company": ["how to choose a software development company", "software development partner", "choose a software partner"],
+  "/blog/ai-chatbots-for-business-practical-guide": ["AI chatbots for business", "customer service chatbot", "chatbot guide"],
+  "/blog/saas-mvp-development-roadmap": ["SaaS MVP", "MVP development roadmap", "SaaS startup"],
+  "/blog/technical-seo-checklist-for-business-websites": ["technical SEO checklist", "structured data", "website crawling", "business website SEO"],
+};
